@@ -1,0 +1,24 @@
+# Despliegue en Render con un clic: "New +" → "Blueprint" y elige este repositorio.
+services:
+  - type: web
+    name: servipro
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn servipro.wsgi:application"
+    healthCheckPath: /
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        generateValue: true      # la verás en Environment → ADMIN_PASSWORD
+      - key: SEED_DEMO
+        value: "true"            # pon "false" cuando ya no quieras datos de ejemplo
+      # Opcional: para que los datos NO se borren en cada reinicio, crea una base
+      # PostgreSQL (Render, Neon o Supabase) y pega aquí su URL:
+      # - key: DATABASE_URL
+      #   value: postgresql://usuario:clave@host:5432/base
